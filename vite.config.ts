@@ -52,10 +52,3 @@ export default defineConfig({
   base: '/sonic-soundbreakk/',
   // ...keep your existing plugins and settings here
 })
-
-import { defineConfig } from 'vite';
-
-export default defineConfig({
-  base: '/sonic-soundbreakk/',
-  // keep your existing plugins/settings below this line
-});
