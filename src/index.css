@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+/* ---- Sonic Soundbreak ---- */
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink: #0B1220;
+  --color-cobalt: #0052CC;
+  --color-cobalt-dark: #003E99;
+  --color-crimson: #DC2626;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0B1220;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+  }
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Crisp 16-bit pixel sprite animations */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Sonic sprite strips (44x42 cells) */
+@keyframes sonic-idle-steps {
+  from { background-position: 0 0; }
+  to { background-position: -264px 0; } /* 6 * 44 */
+}
+@keyframes sonic-run-steps {
+  from { background-position: 0 0; }
+  to { background-position: -352px 0; } /* 8 * 44 */
+}
+@keyframes sonic-spin-steps {
+  from { background-position: 0 0; }
+  to { background-position: -220px 0; } /* 5 * 44 */
+}
+
+/* Shadow sprite strips */
+@keyframes shadow-idle-steps {
+  from { background-position: 0 0; }
+  to { background-position: -192px 0; } /* 4 * 48 */
+}
+@keyframes shadow-run-steps {
+  from { background-position: 0 0; }
+  to { background-position: -416px 0; } /* 8 * 52 */
+}
+@keyframes shadow-dash-steps {
+  from { background-position: 0 0; }
+  to { background-position: -240px 0; } /* 5 * 48 */
+}
+
+@keyframes sprite-hop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-22px);
+  }
+}
+
+@keyframes dash-across-ltr {
+  0% {
+    transform: translateX(-140%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw + 120px));
+    opacity: 0;
+  }
+}
+
+@keyframes dash-across-rtl {
+  0% {
+    transform: translateX(calc(100vw + 120px));
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-160px);
+    opacity: 0;
+  }
+}
+
+.anim-sonic-idle { animation: sonic-idle-steps 0.9s steps(6) infinite; }
+.anim-sonic-run { animation: sonic-run-steps 0.54s steps(8) infinite; }
+.anim-sonic-spin { animation: sonic-spin-steps 0.28s steps(5) infinite; }
+
+.anim-shadow-idle { animation: shadow-idle-steps 0.85s steps(4) infinite; }
+.anim-shadow-run { animation: shadow-run-steps 0.56s steps(8) infinite; }
+.anim-shadow-dash { animation: shadow-dash-steps 0.5s steps(5) infinite; }
+
+.anim-sprite-hop { animation: sprite-hop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+
+.anim-dash-ltr { animation: dash-across-ltr 6.8s linear infinite; }
+.anim-dash-ltr-fast { animation: dash-across-ltr 5.4s linear infinite; }
+.anim-dash-rtl { animation: dash-across-rtl 6.2s linear infinite; }
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes speed-streak {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.7;
+  }
+  82% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(120vw);
+    opacity: 0;
+  }
+}
+
+.anim-float-slow {
+  animation: float-slow 5.2s ease-in-out infinite;
+}
+
+.anim-speed-streak {
+  animation: speed-streak 4.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-sonic-idle,
+  .anim-sonic-run,
+  .anim-sonic-spin,
+  .anim-shadow-idle,
+  .anim-shadow-run,
+  .anim-shadow-dash,
+  .anim-dash-ltr,
+  .anim-dash-ltr-fast,
+  .anim-dash-rtl,
+  .anim-float-slow,
+  .anim-speed-streak {
+    animation: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Sonic Soundbreak",
+  "description": "Fan-made Sonic & Shadow fangame showcase featuring 14 playable arcade minigames, official download, and player suggestions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
