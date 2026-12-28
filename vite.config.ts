@@ -48,6 +48,3 @@ export default defineConfig(() => {
     },
   };
 });
-export default defineConfig({
-  // ...keep your existing plugins and settings here
-})
