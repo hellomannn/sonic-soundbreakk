@@ -48,3 +48,7 @@ export default defineConfig(() => {
     },
   };
 });
+export default defineConfig({
+  base: '/sonic-soundbreakk/',
+  // ...keep your existing plugins and settings here
+})
